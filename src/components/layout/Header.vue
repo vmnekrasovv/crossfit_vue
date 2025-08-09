@@ -123,13 +123,18 @@ const headerMenu = ref([
   }
 }
 
-.header-menu-link.is-current::after,
+.header-menu-link::after,
 .router-link-active::after {
   content: "";
   width: 5px;
   aspect-ratio: 1;
-  background-color: var(--color-highlight);
+  background-color: transparent;
   border-radius: 50%;
+}
+
+.header-menu-link.is-current::after,
+.router-link-active::after {
+  background-color: var(--color-highlight);
 }
 
 .header-actions {

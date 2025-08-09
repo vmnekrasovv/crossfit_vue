@@ -129,7 +129,7 @@
   height: 0.74em;
   aspect-ratio: 1;
   margin-left: 0.5em;
-  background: url('../images/dest/icons/bold-arrow-down-right.svg') center/contain no-repeat;
+  background: url('/images/icons/bold-arrow-down-right.svg') center/contain no-repeat;
   scale: -1 1;
 }
 
@@ -159,7 +159,7 @@
   right: 0;
   height: 100%;
   aspect-ratio: 1;
-  background: url('../images/dest/icons/arrow-top-right.svg') center/70% no-repeat;
+  background: url('/images/icons/arrow-top-right.svg') center/70% no-repeat;
   border: var(--border);
   border-radius: 50%;
 }
