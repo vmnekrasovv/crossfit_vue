@@ -1,0 +1,232 @@
+<script setup>
+
+</script>
+
+<template>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-main-inner container">
+        <header class="footer-header">
+          <a class="footer-logo" href="/">
+            Crossfit
+          </a>
+        </header>
+        <div class="footer-body">
+          <div class="footer-column">
+            <h2 class="footer-column-title">About</h2>
+            <p class="footer-about">
+             Try our strength and tone workout program
+            </p>
+          </div>
+          <div class="footer-column">
+            <h2 class="footer-column-title">Working hours</h2>
+            <div class="footer-schedule">
+              Monday - Friday<br/>
+              <time datetime="05:30/24:00">00:00 - 24:00</time>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h2 class="footer-column-title">Location</h2>
+            <address class="footer-address">
+              Moscow Kremlin, 1
+            </address>
+          </div>
+          <div class="footer-column">
+            <h2 class="footer-column-title has-arrow">Subscribe</h2>
+            <form class="footer-subscribe">
+              <label class="visually-hidden" for="subscribe-email">Email</label>
+              <input
+                class="footer-subscribe-input input"
+                id="subscribe-email"
+                type="email"
+                placeholder="Email"
+              />
+              <button
+                class="footer-subscribe-button"
+                type="submit"
+                title="Subscribe"
+              >
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>  
+
+</template>
+
+<style scoped lang="scss">
+  
+  .footer {
+  --footerLogoWidth: 20.77%;
+  color: #fff;
+}
+
+.footer-main {
+  padding-top: 140px;
+  padding-bottom: 160px;
+}
+
+.footer-header,
+.footer-body {
+  display: grid;
+  column-gap: 62px;
+}
+
+.footer-header {
+  grid-template-columns: var(--footerLogoWidth) auto;
+}
+
+.footer-header:not(:last-child) {
+  margin-bottom: 60px;
+}
+
+.footer-logo {
+  text-decoration: none;
+  font-size: 30px;
+  text-transform: uppercase;
+  font-weight: 900;
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--color-highlight);
+  }
+}
+
+.footer-description {
+  text-align: left;
+}
+
+.footer-body {
+  grid-template-columns: var(--footerLogoWidth) repeat(3, 1fr);
+}
+
+.footer-column-title {
+  font-size: clamp(18px, 1.15vw, 22px);
+}
+
+.footer-column-title:not(:last-child) {
+  margin-bottom: 15px;
+}
+
+.footer-schedule:not(:last-child) {
+  margin-bottom: 13px;
+}
+
+.footer-address {
+  font-style: normal;
+}
+
+.footer-address:not(:last-child) {
+  margin-bottom: 35px;
+}
+
+.footer-column-title.has-arrow::after {
+  content: '';
+  display: inline-block;
+  height: 0.74em;
+  aspect-ratio: 1;
+  margin-left: 0.5em;
+  background: url('../images/dest/icons/bold-arrow-down-right.svg') center/contain no-repeat;
+  scale: -1 1;
+}
+
+.footer-subscribe {
+  position: relative;
+
+  max-width: 300px;
+
+  &:hover {
+    .footer-subscribe-button {
+      border-color: var(--color-border-light);
+    }
+  }
+}
+
+.footer-subscribe:not(:last-child) {
+  margin-bottom: 50px;
+}
+
+.footer-subscribe-input {
+  padding-right: 70px;
+}
+
+.footer-subscribe-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  background: url('../images/dest/icons/arrow-top-right.svg') center/70% no-repeat;
+  border: var(--border);
+  border-radius: 50%;
+}
+
+.footer-subscribe-button:hover {
+  cursor: pointer;
+}
+
+.footer-socials-list {
+  display: flex;
+  column-gap: 18px;
+}
+
+.footer-socials-link {
+  display: flex;
+  width: 23px;
+}
+
+.footer-extra {
+  padding-block: 15px;
+  background-color: var(--color-dark-alternate);
+}
+
+.footer-copyright {
+  font-size: 14px;
+}
+
+/* media */
+
+
+@media (max-width: 1024px) {
+
+  .footer-main {
+    padding-top: 80px;
+    padding-bottom: 50px;
+  }
+
+  .footer-header {
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+  }
+
+  .footer-body {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+
+  .footer-body {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    padding-top: 50px;
+  }
+
+  .footer-header:not(:last-child) {
+    margin-bottom: 30px;
+  }
+
+  .footer-subscribe:not(:last-child) {
+    margin-bottom: 40px;
+  }
+}
+
+
+</style>
