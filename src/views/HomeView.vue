@@ -3,6 +3,8 @@
 	// import Servers from '@/components/sections/Section.vue'
 
 	import Banner from '@/components/sections/Banner.vue'
+	import Motivation from '@/components/sections/Motivation.vue'
+	import TrainingTypes from '@/components/sections/TrainingTypes.vue'
 
 </script>
 
@@ -15,6 +17,8 @@
 	<!-- <Servers viewType="section" /> -->
 
 	<Banner />
+	<Motivation />
+	<TrainingTypes />
 	
 </main>
   
