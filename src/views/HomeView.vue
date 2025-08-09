@@ -6,6 +6,8 @@
 	import Motivation from '@/components/sections/Motivation.vue'
 	import TrainingTypes from '@/components/sections/TrainingTypes.vue'
 	import JoinUs from '@/components/sections/JoinUs.vue'
+	import Location from '@/components/sections/Location.vue'
+	import Family from '@/components/sections/Family.vue'
 
 </script>
 
@@ -21,6 +23,8 @@
 	<Motivation />
 	<TrainingTypes />
 	<JoinUs />
+	<Location />
+	<Family />
 	
 </main>
   
