@@ -5,6 +5,7 @@
 	import Banner from '@/components/sections/Banner.vue'
 	import Motivation from '@/components/sections/Motivation.vue'
 	import TrainingTypes from '@/components/sections/TrainingTypes.vue'
+	import JoinUs from '@/components/sections/JoinUs.vue'
 
 </script>
 
@@ -19,6 +20,7 @@
 	<Banner />
 	<Motivation />
 	<TrainingTypes />
+	<JoinUs />
 	
 </main>
   
