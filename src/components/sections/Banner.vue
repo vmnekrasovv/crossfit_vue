@@ -1,0 +1,131 @@
+<script setup>
+	
+</script>
+
+<template>
+	
+	<section class="banner">
+		<h2 class="visually-hidden">Upcoming events</h2>
+	    <div class="banner-body">
+	        <div class="banner-info">
+	          New event<br/>
+	          coming up / <time datetime="06-07">june 7</time>&nbsp;-&nbsp;<time datetime="06-13">13</time>
+	        </div>
+	        <h3 class="banner-title">Crossfit</h3>
+	      </div>
+	      <!-- <div class="banner-pagination">
+	        <ul class="banner-pagination-list">
+	          <li class="banner-pagination-item">
+	            <button
+	              class="banner-pagination-button is-current"
+	              type="button"
+	            ></button>
+	          </li>
+	        </ul>
+	    </div> -->
+	</section>
+
+</template>
+
+<style scoped lang="scss">
+	
+	.banner {
+
+	  display: flex;
+	  flex-direction: column;
+	  justify-content: end;
+	  min-height: calc(100vh - var(--header-height));
+	  padding: 36px 70px;
+	  color: var(--color-light);
+	  background-color: var(--color-dark-alternate);
+
+	  @media (max-width: 767px) {
+	    min-height: calc(100vh - (var(--header-height) + 40px) );
+	  }
+	}
+
+	.banner-body {
+	  text-transform: uppercase;
+	}
+
+	.banner-info {
+	  display: flex;
+	  align-items: end;
+	  font-size: clamp(16px, 1.56vw, 30px);
+	  line-height: 1.27;
+	  font-weight: 700;
+	}
+
+	.banner-info::before {
+	  content: '';
+	  width: clamp(60px, 10.1vw, 194px);
+	  aspect-ratio: 1;
+	  margin-right: 30px;
+	  background: url('/images/icons/bold-arrow-down-right.svg') center/contain no-repeat;
+	}
+
+	.banner-title {
+	  font-size: min(18.75vw, 360px);
+	  line-height: 1;
+	}
+
+	.banner-pagination-list {
+	  display: flex;
+	  justify-content: center;
+	}
+
+	.banner-pagination-item {
+	  display: flex;
+	}
+
+	.banner-pagination-button {
+	  display: inline-flex;
+	  justify-content: center;
+	  align-items: center;
+	  padding: 7px;
+	  background-color: transparent;
+	  border: none;
+	}
+
+	.banner-pagination-button::after {
+	  content: '';
+	  width: 10px;
+	  aspect-ratio: 1;
+	  border: var(--border);
+	  border-radius: 50%;
+	  transition-duration: var(--transition-duration);
+	}
+
+	.banner-pagination-button.is-current::after {
+	  background-color: var(--color-light);
+	}
+
+	.banner-pagination-button:not(.is-current):hover::after {
+	  border-color: var(--color-light-gray);
+	}
+
+	/* media */
+
+	@media (max-width: 1024px) {
+
+	  .banner {
+	    padding-inline: 15px;
+	  }
+
+	  .banner {
+	    row-gap: 10px;
+	  }
+	}
+
+	@media (max-width: 767px) {
+
+	  .banner-info {
+	    margin-bottom: 5px;
+	  }
+
+	  .banner-info::before {
+	    margin-right: 10px;
+	  }
+	}
+
+</style>
