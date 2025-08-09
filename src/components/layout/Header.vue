@@ -39,6 +39,17 @@ watch(windowWidth, (newWidth, oldWidth) => {
   }
 })
 
+let id = 0
+
+const headerMenu = ref([
+  {id: id++, name: 'Home', link: '/'},
+  {id: id++, name: 'Pages', link: '/pages'},
+  {id: id++, name: 'Portfolio', link: '/portfolio'},
+  {id: id++, name: 'Blog', link: '/blog'},
+  {id: id++, name: 'Shop', link: '/shop'}
+])
+
+
 </script>
 
 <template>
@@ -47,23 +58,17 @@ watch(windowWidth, (newWidth, oldWidth) => {
     <a class="header-logo" href="/">Crossfit</a>
     <nav class="header-menu" :class="{'active': isMenuOpen}">
       <ul class="header-menu-list">
-        <li class="header-menu-item">
-          <a class="header-menu-link is-current" href="/">Home</a>
-        </li>
-        <li class="header-menu-item">
-          <a class="header-menu-link" href="/">Pages</a>
-        </li>
-        <li class="header-menu-item">
-          <a class="header-menu-link" href="/">Portfolio</a>
-        </li>
-        <li class="header-menu-item">
-          <a class="header-menu-link" href="/">Blog</a>
-        </li>
-        <li class="header-menu-item">
-          <a class="header-menu-link" href="/">Shop</a>
+        <li class="header-menu-item" v-for="headerMenuItem in headerMenu" :key="headerMenuItem.id">
+          <router-link 
+            :to="headerMenuItem.link" 
+            class="header-menu-link"
+          >
+            {{ headerMenuItem.name }}
+          </router-link>
         </li>
       </ul>
     </nav>
+
     <Burger
         :is-active="isMenuOpen"
         @toggle="toggleMenu"
@@ -118,7 +123,8 @@ watch(windowWidth, (newWidth, oldWidth) => {
   }
 }
 
-.header-menu-link.is-current::after {
+.header-menu-link.is-current::after,
+.router-link-active::after {
   content: "";
   width: 5px;
   aspect-ratio: 1;
