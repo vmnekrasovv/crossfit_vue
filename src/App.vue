@@ -1,11 +1,7 @@
 <template>
-  <div class="page">
-
-    <Header />
-    <router-view />
+  	<Header />
+    	<router-view />
     <Footer />
-
-  </div>
 </template>
 
 <script setup>

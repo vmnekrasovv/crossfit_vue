@@ -1,12 +1,51 @@
 <script setup>
 
+import { ref, onMounted, onUnmounted, watch } from 'vue'
+import Burger from '@/components/ui/Burger.vue'
+
+const isMenuOpen = ref(false)
+
+const windowWidth = ref(window.innerWidth)
+
+const setWindowWidth = () => {
+  windowWidth.value = window.innerWidth
+}
+
+const toggleMenu = (state) => {
+  isMenuOpen.value = state
+  document.body.classList.toggle('lock', state)
+}
+
+const handleResize = () => {
+  if (windowWidth.value > 769) {
+    isMenuOpen.value = false
+    document.body.classList.remove('lock')
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('resize', setWindowWidth)
+  window.addEventListener('load', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', setWindowWidth)
+  window.removeEventListener('load', handleResize)
+})
+
+watch(windowWidth, (newWidth, oldWidth) => {
+  if ((newWidth <= 768 && oldWidth > 768) || (newWidth > 768 && oldWidth <= 768)) {
+    handleResize()
+  }
+})
+
 </script>
 
 <template>
   
   <header class="header">
     <a class="header-logo" href="/">Crossfit</a>
-    <nav class="header-menu">
+    <nav class="header-menu" :class="{'active': isMenuOpen}">
       <ul class="header-menu-list">
         <li class="header-menu-item">
           <a class="header-menu-link is-current" href="/">Home</a>
@@ -25,7 +64,10 @@
         </li>
       </ul>
     </nav>
-    <div class="burger"></div>
+    <Burger
+        :is-active="isMenuOpen"
+        @toggle="toggleMenu"
+      />
   </header>
 
 </template>
@@ -158,6 +200,7 @@
 
   .header-menu.active {
     top: 0;
+    z-index: 1;
   }
 
   .header-menu-list {
