@@ -1,4 +1,7 @@
 @import './base.scss';
+@import './swiper/css';
+@import './swiper/css/navigation';
+@import './swiper/css/autoplay';
 
 .container {
   max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
