@@ -1,5 +1,28 @@
 <script setup>
 	
+	import Select from '@/components/ui/Select.vue'
+
+	const selects = [
+	  {
+	    id: 'gender-select',
+	    placeholder: 'Select gender',
+	    options: [
+	      { text: 'Male' },
+	      { text: 'Female' }
+	    ]
+	  },
+	  {
+	    id: 'activity-select',
+	    placeholder: 'Select activity',
+	    options: [
+	      { text: 'Low' },
+	      { text: 'Medium' },
+	      { text: 'High' }
+	    ]
+	  }
+	  
+	]
+
 </script>
 
 <template>
@@ -40,45 +63,19 @@
                 placeholder="Age"
               />
 
-              <div class="select input" id="select1">
-                <div class="select__backdrop" data-type="backdrop"></div>
-                <div class="select__input" data-type="input">
-                  <span class="select__value" data-type="value" data-placeholder="Gender">Gender</span>
-                  <i data-type="arrow">></i>
-                </div>
-                <div class="select__dropdown">
-                  <ul class="select__list">
-                    <li class="select__item" data-type="item">Male</li>
-                    <li class="select__item" data-type="item">Female</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="select input" id="select2">
-                <div class="select__backdrop" data-type="backdrop"></div>
-                <div class="select__input" data-type="input">
-                  <span class="select__value" data-type="value" data-placeholder="Activity">Activity</span>
-                  <i data-type="arrow">></i>
-                </div>
-                <div class="select__dropdown">
-                  <ul class="select__list">
-                    <li class="select__item" data-type="item">1</li>
-                    <li class="select__item" data-type="item">2</li>
-                  </ul>
-                </div>
-              </div>
+              <Select 
+			    v-for="(select, index) in selects"
+			    :key="index"
+			    :id="select.id"
+			    :placeholder="select.placeholder"
+			    :options="select.options"  
+			  />
 
                <button
                 class="calculate-button button transparent"
                 type="submit">
                 Calculate
               </button>
-
-              <!-- <input
-                class="calculate-button button transparent"
-                type="submit"
-                value="Calculate"
-              /> -->
 
             </div>
            
